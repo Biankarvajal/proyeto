@@ -1,27 +1,55 @@
 const express = require('express');
 const router = express.Router();
-const db = require('../db');
 
-// Crear nuevo paciente
-router.post('/crear', (req, res) => {
-  const { paciente_id, nombre, fecha_nacimiento, usuario_id, diagnóstico_TNC } = req.body;
+// POST /api/pacientes
+router.post('/', (req, res) => {
+  const {
+    paciente_id,
+    nombre,
+    edad,
+    telefono,
+    fecha_nacimiento,
+    usuario_id,
+    diagnóstico_TNC,
+    historial,
+    tnc,
+    sintomas,
+    cedula,
+    tipo_sangre,
+    operaciones_recientes,
+    centro_medico,
+    proxima_cita
+  } = req.body;
 
-  if (!paciente_id || !nombre || !fecha_nacimiento || !usuario_id || !diagnóstico_TNC) {
-    return res.status(400).json({ error: 'Faltan campos obligatorios' });
+  // Validación básica
+  if (!nombre || !edad || !cedula || !usuario_id) {
+    return res.status(400).json({ error: "Faltan campos obligatorios" });
   }
 
-  const query = `
-    INSERT INTO Paciente (paciente_id, nombre, fecha_nacimiento, usuario_id, diagnóstico_TNC)
-    VALUES (?, ?, ?, ?, ?)
-  `;
-  const values = [paciente_id, nombre, fecha_nacimiento, usuario_id, diagnóstico_TNC];
+  // Simulación de guardado (puedes conectar a una base de datos aquí)
+  const nuevoPaciente = {
+    paciente_id,
+    nombre,
+    edad,
+    telefono,
+    fecha_nacimiento,
+    usuario_id,
+    diagnóstico_TNC,
+    historial,
+    tnc,
+    sintomas,
+    cedula,
+    tipo_sangre,
+    operaciones_recientes,
+    centro_medico,
+    proxima_cita
+  };
 
-  db.query(query, values, (err, results) => {
-    if (err) {
-      console.error('Error al insertar paciente:', err);
-      return res.status(500).json({ error: 'Error en la base de datos' });
-    }
-    res.status(201).json({ mensaje: 'Paciente registrado exitosamente', paciente_id });
+  console.log("Paciente recibido:", nuevoPaciente);
+
+  res.status(200).json({
+    mensaje: "Paciente creado exitosamente",
+    paciente: nuevoPaciente
   });
 });
 

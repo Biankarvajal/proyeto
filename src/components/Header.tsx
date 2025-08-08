@@ -34,9 +34,5 @@ const Header = () => {
     </header>
   );
 };
-const logout = () => {
-  localStorage.removeItem("userId");
-  navigate("/login");
-};
 
 export default Header;

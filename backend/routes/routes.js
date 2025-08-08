@@ -1,29 +1,23 @@
-const express = require("express");
-const router = express.Router();
-const connection = require("../db"); 
+const express = require('express');
+const cors = require('cors');
+const dotenv = require('dotenv');
 
-router.post("/", async (req, res) => {
-  const { email, password } = req.body;
+dotenv.config();
+const app = express();
+app.use(express.json());
+app.use(cors({ origin: 'http://localhost:8080', credentials: true }));
 
-  if (!email || !password) {
-    return res.status(400).json({ message: "Email y contraseña son requeridos." });
-  }
+const usuariosRoutes = require('./routes/usuarios');
+const pacientesRoutes = require('./routes/pacientes');
+const recordatoriosRoutes = require('./routes/recordatorios'); 
 
-  try {
-    const [rows] = await connection.execute(
-      "SELECT id FROM usuarios WHERE email = ? AND password = ?",
-      [email, password]
-    );
+app.use('/api/usuarios', usuariosRoutes);
+app.use('/api/pacientes', pacientesRoutes);
+app.use('/api/recordatorios', recordatoriosRoutes); 
 
-    if (rows.length > 0) {
-      res.json({ userId: rows[0].id });
-    } else {
-      res.status(401).json({ message: "Credenciales inválidas." });
-    }
-  } catch (error) {
-    console.error("Error en el login:", error);
-    res.status(500).json({ message: "Error del servidor." });
-  }
+app.get('/', (req, res) => res.send('Servidor funcionando 🟢'));
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });
-
-module.exports = router;

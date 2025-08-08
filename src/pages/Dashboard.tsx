@@ -1,27 +1,37 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sidebar } from "@/components/Sidebar";
-import { AgendaView } from "@/components/AgendaView";
-import { ResourcesView } from "@/components/ResourcesView";
-import { PlaceholderView } from "@/components/PlaceholderView";
+import { Sidebar } from "../components/Sidebar";
+import { AgendaView } from "../components/AgendaView";
+import { ResourcesView } from "../components/ResourcesView";
+import { PlaceholderView } from "../components/PlaceholderView";
+import MiPaciente from "../components/MiPaciente";
 
 const Dashboard = () => {
   const [activeView, setActiveView] = useState("agenda");
   const [recordatorios, setRecordatorios] = useState<any[]>([]);
   const [cargando, setCargando] = useState(true);
+  const [user_Id, setUser_Id] = useState<string | null>(null);
   const navigate = useNavigate();
 
-  const usuario_id = localStorage.getItem("usuario_id");
-
+  // Cargar el user_Id desde localStorage
   useEffect(() => {
-    if (!usuario_id) {
-      navigate("/"); // Redirigir si no hay sesión
-      return;
+    const storedId = localStorage.getItem("user_Id");
+
+    if (!storedId || storedId === "undefined" || storedId === "null") {
+      console.warn("user_Id no válido:", storedId);
+      navigate("/");
+    } else {
+      setUser_Id(storedId);
     }
+  }, [navigate]);
+
+  // Cargar recordatorios del usuario
+  useEffect(() => {
+    if (!user_Id) return;
 
     const cargarRecordatorios = async () => {
       try {
-        const res = await fetch(`http://localhost:3000/api/recordatorios/${usuario_id}`);
+        const res = await fetch(`http://localhost:3000/api/recordatorios/${user_Id}`);
         const data = await res.json();
 
         if (Array.isArray(data)) {
@@ -41,7 +51,7 @@ const Dashboard = () => {
     };
 
     cargarRecordatorios();
-  }, [usuario_id, navigate]);
+  }, [user_Id]);
 
   const renderMainContent = () => {
     if (cargando) {
@@ -54,12 +64,7 @@ const Dashboard = () => {
       case "resources":
         return <ResourcesView />;
       case "profile":
-        return (
-          <PlaceholderView
-            title="PERFIL"
-            description="Gestiona tu información personal y configuración de la cuenta"
-          />
-        );
+        return <MiPaciente />;
       case "symptoms":
         return (
           <PlaceholderView

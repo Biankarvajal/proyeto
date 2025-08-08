@@ -5,7 +5,7 @@ import WelcomeSection from '@/components/WelcomeSection';
 const Index = () => {
   return (
     <div className="min-h-screen bg-background font-inter">
-      <Header />
+   
       <HeroSection />
       <WelcomeSection />
     </div>

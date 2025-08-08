@@ -11,6 +11,7 @@ interface Resource {
   description: string;
   type: ResourceType;
   duration?: string;
+  url?: string;
 }
 
 export function ResourcesView() {
@@ -21,57 +22,67 @@ export function ResourcesView() {
       id: '1',
       title: 'Guía de Estimulación Cognitiva',
       description: 'Técnicas prácticas para mantener activa la mente del paciente',
-      type: 'guides'
+      type: 'guides',
+      url: 'https://fiapam.org/wp-content/uploads/2013/07/muestra.pdf'
     },
     {
       id: '2',
       title: 'Manejo de Comportamientos Desafiantes',
       description: 'Estrategias para lidiar con agitación y agresividad',
-      type: 'guides'
+      type: 'guides',
+      url: 'https://www.dshs.wa.gov/sites/default/files/ALTSA/training/Navigating%20Through%20Challenging%20Behaviors_SP.pdf'
     },
     {
       id: '3',
       title: 'Técnicas de Relajación',
       description: 'Video demostrativo de ejercicios de respiración y calma',
       type: 'videos',
-      duration: '15 min'
+      duration: '1:56 min',
+      url: ' https://youtu.be/A-FKeahD_lQ?si=QwPouMnCaHRfRQ2e'
     },
     {
       id: '4',
       title: 'Ejercicios de Memoria',
       description: 'Actividades diarias para fortalecer la memoria',
-      type: 'exercises'
+      type: 'exercises',
+      url: ' https://www.readingfoundation.org/images/resource-hub/read-play/Printable_AnimalMatchingGame_SPA.pdf'
     },
     {
       id: '5',
       title: 'Nutrición en Demencia',
       description: 'Artículo sobre alimentación adecuada para pacientes',
-      type: 'articles'
+      type: 'articles',
+      url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11331251/'
+      
     },
     {
       id: '6',
       title: 'Comunicación Efectiva',
       description: 'Video sobre cómo mejorar la comunicación con el paciente',
       type: 'videos',
-      duration: '20 min'
+      duration: '1:10:32 min',
+      url: 'https://youtu.be/DC8e2kpfoNw?si=u-g-MIcFdDn_I11P'
     },
     {
       id: '7',
       title: 'Ejercicios Físicos Suaves',
       description: 'Rutina de ejercicios adaptados para personas mayores',
-      type: 'exercises'
+      type: 'exercises',
+       url: 'https://fiapam.org/wp-content/uploads/2012/10/Volveraempezar.pdf'
     },
     {
       id: '8',
       title: 'Últimos Avances en Tratamiento',
       description: 'Artículo científico sobre nuevas terapias disponibles',
-      type: 'articles'
+      type: 'articles',
+       url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11902879/'
     },
     {
       id: '9',
       title: 'Autocuidado del Cuidador',
       description: 'Guía completa para mantener tu bienestar emocional',
-      type: 'guides'
+      type: 'guides',
+      url: 'https://www.fundacioncaser.org/sites/default/files/Guia%20Basica%20de%20Autocuidado.pdf'
     }
   ];
 
@@ -98,10 +109,6 @@ export function ResourcesView() {
       {/* Header */}
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-3xl font-bold text-foreground">RECURSOS</h1>
-        <div className="flex items-center space-x-2 text-muted-foreground">
-          <User size={20} />
-          <span>USUARIO</span>
-        </div>
       </div>
 
       {/* Filter buttons */}
@@ -149,12 +156,29 @@ export function ResourcesView() {
                 <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
                   {resource.description}
                 </p>
-                <Button 
-                  variant="outline" 
-                  className="w-full hover:bg-accent hover:text-accent-foreground"
-                >
-                  VER
-                </Button>
+                {resource.url ? (
+                  <a
+                    href={resource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block w-full"
+                  >
+                    <Button
+                      variant="outline"
+                      className="w-full hover:bg-accent hover:text-accent-foreground"
+                    >
+                      VER
+                    </Button>
+                  </a>
+                ) : (
+                  <Button
+                    variant="outline"
+                    className="w-full hover:bg-accent hover:text-accent-foreground"
+                    disabled
+                  >
+                    VER
+                  </Button>
+                )}
               </CardContent>
             </Card>
           );

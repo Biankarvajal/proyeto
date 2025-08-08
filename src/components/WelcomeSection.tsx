@@ -7,8 +7,8 @@ const WelcomeSection = () => {
     {
       id: 1,
       label: "Mision",
-      title: "Who we are & what we do",
-      description: "Discover our journey and expertise in creating amazing digital experiences",
+      title: "¿Qué queremos hacer?",
+      description: "Ofrecer una plataforma web accesible que apoye a cuidadores de personas con TNC, facilitando la organización diaria, el acceso a recursos educativos y la conexión con servicios especializados.",
       icon: Users,
       bgColor: "bg-gradient-orange",
       delay: "0ms"
@@ -16,19 +16,19 @@ const WelcomeSection = () => {
     {
       id: 2,
       label: "Vision", 
-      title: "We'll design your projects",
-      description: "Transform your ideas into stunning visual experiences with our design expertise",
+      title: "¿Cómo nos proyectamos?",
+      description: "Ser una herramienta digital de referencia en Costa Rica que mejore la calidad de vida de cuidadores y personas con TNC, mediante soluciones tecnológicas inclusivas y fáciles de usar.",
       icon: Palette,
-      bgColor: "#7FD6CB",
+bgColor: "bg-teal-500",
       delay: "200ms"
     },
     {
       id: 3,
       label: "Valores",
-      title: "Drop us your message!",
-      description: "Ready to start your project? Let's discuss how we can help you succeed",
+      title: "¿Qué nos define?",
+      description: "Empatía - Accesibilidad - Compromiso social - Innovación - Calidez humana - Educación",
       icon: MessageCircle,
-      bgColor: "bg-bright-red",
+      bgColor: "bg-coral-soft",
       delay: "400ms"
     }
   ];
